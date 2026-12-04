@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#111820" />
+  <meta name="description" content="Call Centre Chaos — a silly co-op browser game about helping fictional callers spot ridiculous scams." />
+  <title>Call Centre Chaos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+  <main id="app">
+    <section id="menu-screen" class="screen menu-screen">
+      <div class="brand-mark"><span class="brand-dot"></span> AFTER HOURS STUDIOS <span class="brand-line"></span> CO-OP DIVISION</div>
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="live-dot"></span> THE NIGHT SHIFT IS OPEN</div>
+          <h1>CALL CENTRE<br><span>CHAOS</span></h1>
+          <p class="hero-sub">The phones are ringing. The printer is on fire. Your team is probably not qualified. Help the callers. Hit the quota. Keep your jobs.</p>
+          <div class="name-row"><label for="player-name-input">YOUR CALLSIGN</label><input id="player-name-input" maxlength="18" value="Scout" autocomplete="nickname" /></div>
+          <div class="hero-actions">
+            <button class="btn btn-primary" id="create-room-btn"><span class="btn-icon">✳</span> CREATE CREW</button>
+            <button class="btn btn-secondary" id="solo-btn">PLAY SOLO <span>↗</span></button>
+          </div>
+          <div class="join-row">
+            <input id="join-code-input" maxlength="32" placeholder="Paste a crew code" aria-label="Crew code" autocomplete="off" />
+            <button class="btn btn-small btn-quiet" id="join-room-btn">JOIN CREW <span>→</span></button>
+          </div>
+          <p id="menu-status" class="status-line">ONLINE CO-OP · UP TO 8 CREW MEMBERS · NO ACCOUNT NEEDED</p>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="wall-clock"><span>02</span><i>:</i><span>17</span><small>AM</small></div>
+          <div class="office-window"><div class="window-blind"></div><div class="window-city"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="window-glow"></div></div>
+          <div class="desk desk-back"></div>
+          <div class="monitor monitor-back"><div class="monitor-screen"><div class="screen-bar"></div><div class="screen-lines"></div><div class="screen-chart"></div></div><div class="monitor-neck"></div></div>
+          <div class="desk desk-front"></div>
+          <div class="monitor monitor-front"><div class="monitor-screen"><div class="screen-bar green"></div><div class="screen-caller">INCOMING CALL<br><b>UNKNOWN NUMBER</b><span>● ● ●</span></div></div><div class="monitor-neck"></div></div>
+          <div class="phone"><div class="phone-top"></div><div class="phone-pad">●　●<br>●　●<br>●　●</div><div class="phone-light"></div></div>
+          <div class="coffee"><div class="coffee-steam"></div><div class="coffee-cup">CC</div></div>
+          <div class="sticky sticky-a">CHECK THE<br>OFFICIAL APP</div>
+          <div class="sticky sticky-b">DON'T CLICK<br>RANDOM LINKS</div>
+          <div class="art-label">OPEN 24 HOURS <span>•</span> MOSTLY SAFE</div>
+        </div>
+      </div>
+      <div class="menu-footer"><span>BUILD 0.1.0</span><span>FICTIONAL CALLERS · VERY REAL CHAOS</span><span>USE YOUR BRAIN, NOT THE LINK</span></div>
+    </section>
+
+    <section id="lobby-screen" class="screen hidden">
+      <header class="topbar"><div class="mini-brand"><span class="brand-dot"></span> CALL CENTRE CHAOS</div><div class="topbar-right"><span class="connection-pill"><i></i><b id="connection-label">CONNECTING</b></span><button class="text-button" id="leave-lobby-btn">LEAVE ROOM ×</button></div></header>
+      <div class="lobby-wrap">
+        <div class="lobby-heading"><div class="eyebrow">CREW WAITING ROOM</div><h2>Clock in together.</h2><p>Get your crew in here, then start the shift.</p></div>
+        <div class="lobby-card">
+          <div class="room-code-block"><div><small>YOUR CREW CODE</small><strong id="room-code-display">----------</strong></div><button class="btn btn-secondary btn-small" id="copy-invite-btn">COPY INVITE LINK ↗</button></div>
+          <div class="crew-heading"><span>ON THE CLOCK</span><span id="crew-count">1 / 8</span></div>
+          <div id="crew-list" class="crew-list"></div>
+          <div class="lobby-bottom"><div class="lobby-tip"><span>✳</span><p>One person starts the shift. Everyone shares the quota, the chaos and the blame.</p></div><button class="btn btn-primary" id="start-shift-btn">START THE SHIFT <span>→</span></button></div>
+          <p id="lobby-status" class="status-line">SHARE THE LINK WITH YOUR FRIENDS</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="game-screen" class="screen hidden game-screen">
+      <header class="game-topbar">
+        <div class="mini-brand"><span class="brand-dot"></span> CALL CENTRE CHAOS <span class="desk-tag">NIGHT DESK</span></div>
+        <div class="shift-metrics">
+          <div class="metric"><small>SHIFT</small><b id="day-value">01</b></div>
+          <div class="metric quota-metric"><small>DAILY QUOTA</small><b id="quota-value">0 / 4</b></div>
+          <div class="metric"><small>TEAM CASH</small><b id="cash-value">$0</b></div>
+          <div class="metric timer-metric"><small>TIME LEFT</small><b id="timer-value">02:00</b></div>
+        </div>
+        <button class="icon-button" id="back-to-menu-btn" title="Leave game">↗</button>
+      </header>
+      <div class="game-layout">
+        <aside class="queue-panel panel">
+          <div class="panel-heading"><div><small>THE SWITCHBOARD</small><h3>Incoming calls</h3></div><span id="queue-count" class="count-badge">06</span></div>
+          <div id="queue-list" class="queue-list"></div>
+          <div class="queue-footer"><span class="pulse-small"></span> LINES ARE OPEN <span id="queue-open-count">06 WAITING</span></div>
+        </aside>
+        <section class="work-panel">
+          <div id="work-content" class="panel work-card"></div>
+          <div class="ticker"><span class="ticker-label">OFFICE RADIO</span><span id="ticker-text">Remember: legitimate organisations will never ask you to rush into sharing passwords or codes.</span></div>
+        </section>
+        <aside class="side-panel">
+          <div class="panel crew-panel"><div class="panel-heading"><div><small>YOUR CO-WORKERS</small><h3>On the floor</h3></div><span class="crew-live">● LIVE</span></div><div id="game-crew-list" class="game-crew-list"></div></div>
+          <div class="panel chat-panel"><div class="panel-heading"><div><small>TEAM COMMS</small><h3>Desk chat</h3></div><span class="chat-count">⌁</span></div><div id="chat-log" class="chat-log"><div class="system-chat">Your crew channel is open. Be nice. Your boss can read this.</div></div><form id="chat-form" class="chat-form"><input id="chat-input" maxlength="120" placeholder="Message the crew…" autocomplete="off" /><button type="submit" aria-label="Send message">↑</button></form></div>
+          <div class="office-event" id="office-event"><span class="event-icon">✳</span><div><small>OFFICE STATUS</small><b id="event-title">Surprisingly calm.</b><p id="event-subtitle">Something will probably break soon.</p></div></div>
+        </aside>
+      </div>
+      <div class="game-bottom"><span>CALLS ARE FICTIONAL · KEEP PERSONAL INFO OUT OF CHAT</span><span id="mode-label">SOLO SHIFT</span><span>AFTER HOURS STUDIOS ©</span></div>
+    </section>
+
+    <section id="review-screen" class="screen hidden">
+      <header class="topbar"><div class="mini-brand"><span class="brand-dot"></span> CALL CENTRE CHAOS</div><div class="topbar-right"><span class="connection-pill"><i></i><b>SHIFT REVIEW</b></span></div></header>
+      <div class="review-wrap">
+        <div class="review-card panel">
+          <div class="eyebrow">END OF SHIFT REPORT</div>
+          <div id="review-stamp" class="review-stamp">SHIFT COMPLETE</div>
+          <h2 id="review-title">You survived.</h2>
+          <p id="review-copy" class="review-copy">The phones are quiet. For now.</p>
+          <div class="review-stats"><div><small>CALLS PROTECTED</small><b id="review-protected">0</b></div><div><small>DAILY TARGET</small><b id="review-target">0 / 4</b></div><div><small>TEAM CASH</small><b id="review-cash">$0</b></div></div>
+          <div class="shop-heading"><div><small>THE VERY LEGITIMATE OFFICE SHOP</small><h3>Spend your hard-earned budget.</h3></div><span>UPGRADES</span></div>
+          <div class="upgrade-grid" id="upgrade-grid"></div>
+          <div class="review-actions"><button class="btn btn-secondary" id="menu-from-review-btn">BACK TO MENU</button><button class="btn btn-primary" id="next-shift-btn">NEXT SHIFT <span>→</span></button></div>
+          <p class="status-line" id="review-status">THE BOSS IS WATCHING THE NUMBERS.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <div id="toast" class="toast" aria-live="polite"></div>
+  <script type="module" src="game.js"></script>
+</body>
+</html>
