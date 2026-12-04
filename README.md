@@ -1,29 +1,37 @@
-# Call Centre Chaos
+# Call Centre Chaos — v0.3.0
 
-A small browser co-op game inspired by the silly teamwork and call-centre chaos of co-op job simulators. This version is about helping fictional callers identify suspicious messages and choose safe next steps.
+A browser co-op office game with an interactive 3D night-shift office and offline adaptive caller characters. The scenarios are fictional and focus on spotting suspicious messages and choosing safe next steps.
 
 ## Play
 
 - Open `index.html` in a modern browser for solo play.
-- Click **Create Crew** to open an online room. The game copies an invite link; send it to friends.
-- Friends open that link to join the same room. The host starts the shift.
-- You can also join by pasting a crew code into the menu.
+- Click **Create Crew** to open an online room. Share the invite link with friends.
+- Friends open the invite link or enter the crew code. The host starts the shift.
+- Drag the 3D office view to look around; use the mouse wheel or trackpad to zoom.
 
-Online rooms use Trystero/WebRTC through a public signaling network. There is no game server to install or configure. Some school, work, or tightly restricted networks block peer-to-peer connections; try another network if a crew cannot connect. Solo mode does not need the multiplayer library.
+## 3D office
+
+The live office is rendered with Three.js from a CDN. It includes a low-poly night office, desks, monitors, desk phones, seating, coworkers, window skyline, office lighting and a live-call beacon. It is intentionally kept lightweight and runs as a static GitHub Pages project. The regular game interface remains usable if the 3D library cannot load.
+
+## Adaptive caller AI
+
+Callers use a local conversation simulation rather than a cloud LLM. It includes: intent scoring for natural-language questions, caller personality, trust and stress, memory of recent questions, repeated-question handling, evidence tracking, confidence feedback and responses that change with the conversation. Gathering enough case evidence before choosing an answer can earn a small team cash and XP bonus. No API key, account or extra game server is needed.
+
+The room host processes caller conversations and shares the updated state with the crew.
 
 ## GitHub Pages
 
 1. Create a GitHub repository.
-2. Upload **all three files** (`index.html`, `styles.css`, and `game.js`) to the repository's top level. Keep their names unchanged.
+2. Upload `index.html`, `styles.css`, `game.js` and `README.md` to the repository root.
 3. Open **Settings → Pages**.
 4. Under **Build and deployment**, choose **Deploy from a branch**.
 5. Select the `main` branch and `/ (root)`, then save.
-6. Open the Pages link GitHub provides. The entry file must be named `index.html` and must stay in the repository root.
+6. Open the Pages link GitHub provides. Keep `index.html` in the repository root.
 
-`README.md` is optional for GitHub Pages; it is included here with the setup steps.
+`README.md` is optional for GitHub Pages.
 
-## Notes
+## Multiplayer and compatibility
 
-- Best on a desktop browser, with a responsive layout for smaller screens.
-- Online play requires an internet connection and WebRTC support.
-- Callers and scenarios are fictional and scripted. The game does not connect to real callers, accounts, or payment systems.
+Online rooms use Trystero/WebRTC through a public signalling network; no dedicated game server needs to be installed. Three.js and Trystero are loaded from public CDNs, so the first load needs internet access. Some restricted school or work networks block peer-to-peer connections.
+
+The project is static-host friendly and does not need Node.js, a build step, API key or install.

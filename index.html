@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" content="#111820" />
-  <meta name="description" content="Call Centre Chaos — a silly co-op browser game about helping fictional callers spot ridiculous scams." />
+  <meta name="description" content="Call Centre Chaos — a co-op browser game with adaptive caller conversations and scam-awareness scenarios." />
   <title>Call Centre Chaos</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -47,7 +47,7 @@
           <div class="art-label">OPEN 24 HOURS <span>•</span> MOSTLY SAFE</div>
         </div>
       </div>
-      <div class="menu-footer"><span>BUILD 0.1.0</span><span>FICTIONAL CALLERS · VERY REAL CHAOS</span><span>USE YOUR BRAIN, NOT THE LINK</span></div>
+      <div class="menu-footer"><span>BUILD 0.3.0</span><span>FICTIONAL CALLERS · VERY REAL CHAOS</span><span>USE YOUR BRAIN, NOT THE LINK</span></div>
     </section>
 
     <section id="lobby-screen" class="screen hidden">
@@ -75,6 +75,13 @@
         </div>
         <button class="icon-button" id="back-to-menu-btn" title="Leave game">↗</button>
       </header>
+      <section class="office-3d-stage" id="office-3d-stage" aria-label="Interactive 3D call centre office">
+        <canvas id="office-3d-canvas"></canvas>
+        <div class="scene-vignette"></div>
+        <div class="scene-topline"><span class="scene-kicker"><i></i> LIVE OFFICE FLOOR · 3D</span><span class="scene-hint">DRAG TO LOOK AROUND · SCROLL TO ZOOM</span></div>
+        <div class="scene-caption"><b id="scene-status">NIGHT SHIFT · OFFICE FLOOR</b><span id="scene-substatus">All desks operational. Probably.</span></div>
+        <div class="scene-controls"><span>◉</span> FREE LOOK</div>
+      </section>
       <div class="game-layout">
         <aside class="queue-panel panel">
           <div class="panel-heading"><div><small>THE SWITCHBOARD</small><h3>Incoming calls</h3></div><span id="queue-count" class="count-badge">06</span></div>
